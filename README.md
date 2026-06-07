@@ -79,4 +79,4 @@ After the Spring Boot project is initialized:
 ./mvnw spring-boot:run
 ```
 
-PostgreSQL configuration will be added in a later milestone.
+The PostgreSQL driver is included, but datasource configuration is intentionally deferred to a later milestone.
