@@ -38,6 +38,31 @@ Planned additions:
 - Update idea
 - Delete idea
 
+## Idea API
+
+The first CRUD endpoints are available under `/api/ideas`.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/api/ideas` | Create a startup idea |
+| `GET` | `/api/ideas` | List startup ideas |
+| `GET` | `/api/ideas/{id}` | Get one startup idea |
+| `PUT` | `/api/ideas/{id}` | Update a startup idea |
+| `DELETE` | `/api/ideas/{id}` | Delete a startup idea |
+
+Example request:
+
+```json
+{
+  "title": "AI-powered inventory assistant",
+  "description": "An assistant that helps small businesses forecast stock needs.",
+  "industry": "SaaS",
+  "stage": "Concept",
+  "ownerName": "Shivam",
+  "contactEmail": "shivam@example.com"
+}
+```
+
 ### Phase 3: Users and Authentication
 
 - Create user entity
@@ -79,4 +104,13 @@ After the Spring Boot project is initialized:
 ./mvnw spring-boot:run
 ```
 
-The PostgreSQL driver is included, but datasource configuration is intentionally deferred to a later milestone.
+The default datasource configuration targets PostgreSQL and reads credentials from environment variables.
+
+For local development with PostgreSQL, set the database values and run the `dev` profile:
+
+```bash
+export DATABASE_URL=jdbc:postgresql://localhost:5432/idea_bazaar
+export DATABASE_USERNAME=idea_bazaar
+export DATABASE_PASSWORD=idea_bazaar
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
